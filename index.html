@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetBuddy Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>BudgetBuddy</h2>
+        <nav>
+            <ul>
+                <li class="nav-item active" data-section="dashboard">Dashboard</li>
+                <li class="nav-item" data-section="categories">Categories</li>
+                <li class="nav-item" data-section="reports">Reports</li>
+                <li class="nav-item" data-section="settings">Settings</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="content-wrapper">
+        <header class="header">
+            <div class="balance">Balance: $5,000</div>
+            <div class="profile">User Name</div>
+        </header>
+
+        <main class="main-content">
+        <div id="dashboard" class="section active">
+            <section class="overview-cards" id="overviewCards">
+                <div class="card income">📈 Total Income: $0</div>
+                <div class="card expenses">💸 Total Spent: $0</div>
+                <div class="card savings">💰 Savings %: 0%</div>
+                <div class="card top-category">🍔 Top Spending: None</div>
+            </section>
+
+            <section class="add-transaction">
+                <h3>Add Transaction</h3>
+                <div class="transaction-form">
+                    <input type="date" id="transactionDate" required>
+                    <select id="transactionCategory">
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Bills">💡 Bills</option>
+                        <option value="Entertainment">🎬 Entertainment</option>
+                    </select>
+                    <input type="number" id="transactionAmount" placeholder="Amount" required>
+                    <select id="transactionType">
+                        <option value="Income">📈 Income</option>
+                        <option value="Expense">💸 Expense</option>
+                    </select>
+                    <button onclick="addTransaction()">➕ Add</button>
+                </div>
+            </section>
+
+            <section class="transaction-table">
+                <h3>Transactions</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList">
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="spending-breakdown">
+                <h3>Spending Breakdown</h3>
+                <div id="spendingChart"></div>
+            </section>
+        </div>
+
+        <div id="categories" class="section">
+            <h2>Categories</h2>
+            <div class="add-category">
+                <input type="text" id="newCategoryName" placeholder="Category Name">
+                <input type="text" id="newCategoryIcon" placeholder="Icon (emoji)">
+                <button onclick="addCategory()">➕ Add Category</button>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+        </div>
+
+        <div id="reports" class="section">
+            <h2>Reports</h2>
+            <div class="report-summary" id="reportSummary">
+                <h3>Monthly Summary</h3>
+                <p>📊 Total Transactions: 0</p>
+                <p>💰 Average Daily Spending: $0</p>
+                <p>📈 Savings Rate: 0%</p>
+            </div>
+        </div>
+
+        <div id="settings" class="section">
+            <h2>Settings</h2>
+            <div class="settings-panel">
+                <h3>Account Settings</h3>
+                <div class="setting-item">
+                    <label>👤 Profile Name:</label>
+                    <input type="text" id="profileName" value="User Name">
+                </div>
+                <div class="setting-item">
+                    <label>🎯 Monthly Budget:</label>
+                    <input type="number" id="monthlyBudget" value="2000">
+                </div>
+                <div class="setting-item">
+                    <label>💰 Initial Balance:</label>
+                    <input type="number" id="initialBalance" value="5000">
+                </div>
+                <button onclick="saveSettings()">💾 Save Changes</button>
+            </div>
+        </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
